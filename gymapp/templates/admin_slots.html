@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Fasce orarie</h1>
+<form method="post" class="card inline">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Inizio <input type="datetime-local" name="starts_at" required></label>
+  <label>Durata (min) <input type="number" name="minutes" value="60" min="15" max="240"></label>
+  <label>Posti <input type="number" name="capacity" value="10" min="1" max="100"></label>
+  <button class="btn" type="submit">Crea fascia</button>
+</form>
+<table>
+  <thead><tr><th>Quando</th><th>Prenotati</th></tr></thead>
+  <tbody>
+  {% for slot in slots %}
+    <tr><td>{{ slot.starts_at.strftime("%a %d/%m %H:%M") }} – {{ slot.ends_at.strftime("%H:%M") }}</td>
+        <td>{{ taken.get(slot.id, 0) }} / {{ slot.capacity }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

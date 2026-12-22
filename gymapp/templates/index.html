@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card hero">
+  <h1>Prenota il tuo posto in sala pesi</h1>
+  <p>Accedi per vedere la tua scheda, prenotare una fascia oraria e consultare gli allenamenti passati.</p>
+  <a class="btn" href="{{ url_for('auth.login') }}">Accedi</a>
+</section>
+{% endblock %}

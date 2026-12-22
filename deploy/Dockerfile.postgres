@@ -1,0 +1,12 @@
+FROM postgres:16.16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+RUN apt-get update \
+ && apt-get upgrade -y && apt-get install -y --no-install-recommends postgresql-16-pgaudit postgresql-16-set-user pgbackrest \
+ && apt-get purge -y gnupg dirmngr gpg gpg-agent gpgsm gpgconf gnupg-l10n \
+ && dpkg -s postgresql-16 postgresql-16-pgaudit postgresql-16-set-user pgbackrest > /dev/null \
+ && rm -f /usr/local/bin/gosu \
+ && rm -rf /var/lib/apt/lists/* && mkdir -p /var/log/postgres && chown 999:999 /var/log/postgres && chmod 700 /var/log/postgres \
+ && usermod -s /usr/sbin/nologin postgres \
+ && echo 'umask 077' >> /var/lib/postgresql/.bashrc \
+ && ln -sf /dev/null /var/lib/postgresql/.psql_history \
+ && (find / -xdev -perm /6000 -type f -exec chmod a-s {} + 2>/dev/null || true)
+HEALTHCHECK --interval=15s --timeout=3s CMD pg_isready -U postgres || exit 1

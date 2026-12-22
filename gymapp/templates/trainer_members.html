@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a class="btn" href="{{ url_for('trainer.member_plan', uid=s.id) }}">La mia scheda</a></p>
+<h1>Soci</h1>
+<table>
+  <thead><tr><th>Utente</th><th>Email</th><th>Abbonamento fino al</th><th></th></tr></thead>
+  <tbody>
+  {% for m in members %}
+    <tr>
+      <td>{{ m.display_name }}</td>
+      <td>{{ m.email or "-" }}</td>
+      <td>{{ m.membership_expiry.strftime("%d/%m/%Y") if m.membership_expiry else "-" }}</td>
+      <td><a class="btn secondary" href="{{ url_for('trainer.member_plan', uid=m.id) }}">Scheda</a></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4" class="muted">Nessun socio assegnato.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

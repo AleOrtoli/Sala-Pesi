@@ -1,0 +1,1179 @@
+2026-12-14T15:13:07Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-14T15:13:07Z	INFO	[secret] Secret scanning is enabled
+2026-12-14T15:13:07Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-14T15:13:07Z	INFO	[secret] Please see https://trivy.dev/docs/v0.77/guide/scanner/secret#recommendation for faster secret detection
+2026-12-14T15:13:29Z	INFO	Detected OS	family="redhat" version="9.9"
+2026-12-14T15:13:29Z	INFO	[redhat] Detecting RHEL/CentOS vulnerabilities...	os_version="9" pkg_num=44
+2026-12-14T15:13:29Z	INFO	Number of language-specific files	num=1
+2026-12-14T15:13:29Z	INFO	[jar] Detecting vulnerabilities...
+2026-12-14T15:13:29Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+2026-12-14T15:13:29Z	INFO	Table result includes only package filenames. Use '--format json' option to get the full path to the package file.
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────────┬────────┬─────────────────┬─────────┐
+│                                      Target                                      │  Type  │ Vulnerabilities │ Secrets │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ gym-keycloak:26.0 (redhat 9.9)                                                   │ redhat │        1        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/bin/client/keycloak-admin-cli-26.8.2.jar                            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/bin/client/lib/bcprov-jdk18on-1.86.jar                              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/bin/client/lib/keycloak-crypto-default-26.8.2.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/bin/client/lib/keycloak-crypto-fips1402-26.8.2.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/app/keycloak.jar                                                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/io.quarkus.quarkus-bootstrap-runner-3.40.1.1.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/io.quarkus.quarkus-classloader-commons-3.40.1.1.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/io.quarkus.quarkus-development-mode-spi-3.40.1.1.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/io.quarkus.quarkus-value-registry-3.40.1.1.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/io.quarkus.quarkus-vertx-latebound-mdc-provider-3.40.- │  jar   │        0        │    -    │
+│ 1.1.jar                                                                          │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/io.smallrye.common.smallrye-common-constraint-2.19.0.- │  jar   │        0        │    -    │
+│ jar                                                                              │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/io.smallrye.common.smallrye-common-cpu-2.19.0.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/io.smallrye.common.smallrye-common-expression-2.19.0.- │  jar   │        0        │    -    │
+│ jar                                                                              │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/io.smallrye.common.smallrye-common-function-2.19.0.jar │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/io.smallrye.common.smallrye-common-io-2.19.0.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/io.smallrye.common.smallrye-common-net-2.19.0.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/io.smallrye.common.smallrye-common-os-2.19.0.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/io.smallrye.common.smallrye-common-ref-2.19.0.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/jakarta.json.jakarta.json-api-2.1.3.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/org.crac.crac-1.5.0.jar                                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/org.eclipse.parsson.parsson-1.1.9.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/org.jboss.logging.jboss-logging-3.6.3.Final.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/boot/org.jboss.logmanager.jboss-logmanager-3.2.2.Final.jar  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.arc.arc-processor-3.40.1.1.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.gizmo.gizmo-1.10.1.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.gizmo.gizmo2-2.1.1.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.http.quarkus-http-core-5.5.0.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.http.quarkus-http-http-core-5.5.0.jar │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.http.quarkus-http-servlet-5.5.0.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-agroal-deployment-3.40.1.1.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-agroal-spi-3.40.1.1.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-arc-deployment-3.40.1.1.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-arc-test-supplement-3.40.1.1- │  jar   │        0        │    -    │
+│ .jar                                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-arc-test-supplement-decorato- │  jar   │        0        │    -    │
+│ r-3.40.1.1.jar                                                                   │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-assistant-deployment-spi-3.4- │  jar   │        0        │    -    │
+│ 0.1.1.jar                                                                        │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-assistant-dev-3.40.1.1.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-avro-spi-3.40.1.1.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-bootstrap-app-model-3.40.1.1- │  jar   │        0        │    -    │
+│ .jar                                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-bootstrap-core-3.40.1.1.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-bootstrap-json-3.40.1.1.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-builder-3.40.1.1.jar          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-caffeine-deployment-3.40.1.1- │  jar   │        0        │    -    │
+│ .jar                                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-class-change-agent-3.40.1.1.- │  jar   │        0        │    -    │
+│ jar                                                                              │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-core-deployment-3.40.1.1.jar  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-credentials-deployment-3.40.- │  jar   │        0        │    -    │
+│ 1.1.jar                                                                          │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-datasource-deployment-3.40.1- │  jar   │        0        │    -    │
+│ .1.jar                                                                           │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-datasource-deployment-spi-3.- │  jar   │        0        │    -    │
+│ 40.1.1.jar                                                                       │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-devui-deployment-spi-3.40.1.- │  jar   │        0        │    -    │
+│ 1.jar                                                                            │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-grpc-common-deployment-3.40.- │  jar   │        0        │    -    │
+│ 1.1.jar                                                                          │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-hibernate-orm-deployment-3.4- │  jar   │        0        │    -    │
+│ 0.1.1.jar                                                                        │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-hibernate-orm-deployment-spi- │  jar   │        0        │    -    │
+│ -3.40.1.1.jar                                                                    │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-hibernate-validator-deployme- │  jar   │        0        │    -    │
+│ nt-3.40.1.1.jar                                                                  │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-hibernate-validator-spi-3.40- │  jar   │        0        │    -    │
+│ .1.1.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-jackson-deployment-3.40.1.1.- │  jar   │        0        │    -    │
+│ jar                                                                              │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-jackson-spi-3.40.1.1.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-jaxrs-spi-deployment-3.40.1.- │  jar   │        0        │    -    │
+│ 1.jar                                                                            │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-jdbc-h2-deployment-3.40.1.1.- │  jar   │        0        │    -    │
+│ jar                                                                              │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-jdbc-mariadb-deployment-3.40- │  jar   │        0        │    -    │
+│ .1.1.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-jdbc-mssql-deployment-3.40.1- │  jar   │        0        │    -    │
+│ .1.jar                                                                           │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-jdbc-mysql-deployment-3.40.1- │  jar   │        0        │    -    │
+│ .1.jar                                                                           │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-jdbc-oracle-deployment-3.40.- │  jar   │        0        │    -    │
+│ 1.1.jar                                                                          │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-jdbc-postgresql-deployment-3- │  jar   │        0        │    -    │
+│ .40.1.1.jar                                                                      │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-jsonp-deployment-3.40.1.1.jar │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-kubernetes-service-binding-s- │  jar   │        0        │    -    │
+│ pi-3.40.1.1.jar                                                                  │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-kubernetes-spi-3.40.1.1.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-logging-json-deployment-3.40- │  jar   │        0        │    -    │
+│ .1.1.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-micrometer-deployment-3.40.1- │  jar   │        0        │    -    │
+│ .1.jar                                                                           │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-micrometer-opentelemetry-dep- │  jar   │        0        │    -    │
+│ loyment-3.40.1.1.jar                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-micrometer-registry-promethe- │  jar   │        0        │    -    │
+│ us-deployment-3.40.1.1.jar                                                       │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-mutiny-deployment-3.40.1.1.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-narayana-jta-deployment-3.40- │  jar   │        0        │    -    │
+│ .1.1.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-netty-deployment-3.40.1.1.jar │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-opentelemetry-deployment-3.4- │  jar   │        0        │    -    │
+│ 0.1.1.jar                                                                        │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-panache-common-3.40.1.1.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-panache-common-deployment-3.- │  jar   │        0        │    -    │
+│ 40.1.1.jar                                                                       │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-panache-hibernate-common-3.4- │  jar   │        0        │    -    │
+│ 0.1.1.jar                                                                        │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-panache-hibernate-common-dep- │  jar   │        0        │    -    │
+│ loyment-3.40.1.1.jar                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-reactive-datasource-spi-3.40- │  jar   │        0        │    -    │
+│ .1.1.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-rest-common-deployment-3.40.- │  jar   │        0        │    -    │
+│ 1.1.jar                                                                          │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-rest-deployment-3.40.1.1.jar  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-rest-jackson-common-deployme- │  jar   │        0        │    -    │
+│ nt-3.40.1.1.jar                                                                  │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-rest-jackson-deployment-3.40- │  jar   │        0        │    -    │
+│ .1.1.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-rest-server-spi-deployment-3- │  jar   │        0        │    -    │
+│ .40.1.1.jar                                                                      │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-rest-spi-deployment-3.40.1.1- │  jar   │        0        │    -    │
+│ .jar                                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-resteasy-common-spi-3.40.1.1- │  jar   │        0        │    -    │
+│ .jar                                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-resteasy-server-common-spi-3- │  jar   │        0        │    -    │
+│ .40.1.1.jar                                                                      │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-security-spi-3.40.1.1.jar     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-smallrye-context-propagation- │  jar   │        0        │    -    │
+│ -deployment-3.40.1.1.jar                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-smallrye-context-propagation- │  jar   │        0        │    -    │
+│ -spi-3.40.1.1.jar                                                                │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-smallrye-health-deployment-3- │  jar   │        0        │    -    │
+│ .40.1.1.jar                                                                      │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-smallrye-health-dev-3.40.1.1- │  jar   │        0        │    -    │
+│ .jar                                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-smallrye-health-spi-3.40.1.1- │  jar   │        0        │    -    │
+│ .jar                                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-smallrye-openapi-common-depl- │  jar   │        0        │    -    │
+│ oyment-3.40.1.1.jar                                                              │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-smallrye-openapi-deployment-- │  jar   │        0        │    -    │
+│ 3.40.1.1.jar                                                                     │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-smallrye-openapi-dev-3.40.1.- │  jar   │        0        │    -    │
+│ 1.jar                                                                            │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-smallrye-openapi-spi-3.40.1.- │  jar   │        0        │    -    │
+│ 1.jar                                                                            │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-swagger-ui-deployment-3.40.1- │  jar   │        0        │    -    │
+│ .1.jar                                                                           │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-tls-registry-deployment-3.40- │  jar   │        0        │    -    │
+│ .1.1.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-tls-registry-deployment-spi-- │  jar   │        0        │    -    │
+│ 3.40.1.1.jar                                                                     │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-undertow-spi-3.40.1.1.jar     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-vertx-deployment-3.40.1.1.jar │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-vertx-deployment-spi-3.40.1.- │  jar   │        0        │    -    │
+│ 1.jar                                                                            │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-vertx-http-deployment-3.40.1- │  jar   │        0        │    -    │
+│ .1.jar                                                                           │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-vertx-http-deployment-spi-3.- │  jar   │        0        │    -    │
+│ 40.1.1.jar                                                                       │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-virtual-threads-deployment-3- │  jar   │        0        │    -    │
+│ .40.1.1.jar                                                                      │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.resteasy.reactive.resteasy-reactive-- │  jar   │        0        │    -    │
+│ common-processor-3.40.1.1.jar                                                    │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.quarkus.resteasy.reactive.resteasy-reactive-- │  jar   │        0        │    -    │
+│ processor-3.40.1.1.jar                                                           │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.smallrye.classfile.jdk-classfile-backport-26- │  jar   │        0        │    -    │
+│ .jar                                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.smallrye.common.smallrye-common-process-2.19- │  jar   │        0        │    -    │
+│ .0.jar                                                                           │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.smallrye.common.smallrye-common-resource-2.1- │  jar   │        0        │    -    │
+│ 9.0.jar                                                                          │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.smallrye.jandex-gizmo2-3.6.0.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.smallrye.smallrye-health-ui-4.3.0.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.smallrye.smallrye-open-api-jaxrs-4.3.5.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.smallrye.smallrye-open-api-spring-4.3.5.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.smallrye.smallrye-open-api-ui-4.3.5.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/io.smallrye.smallrye-open-api-vertx-4.3.5.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/jakarta.servlet.jakarta.servlet-api-6.0.0.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/net.bytebuddy.byte-buddy-1.18.8.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/net.bytebuddy.byte-buddy-agent-1.18.8.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/org.aesh.aesh-3.18.2.jar                         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/org.aesh.readline-3.18.1.jar                     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/org.aesh.readline-api-3.18.1.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/org.aesh.terminal-api-3.18.1.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/org.aesh.terminal-detect-3.18.1.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/org.aesh.terminal-tty-3.18.1.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/org.apache.commons.commons-compress-1.28.0.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/org.graalvm.sdk.nativeimage-25.0.4.1.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/org.graalvm.sdk.word-25.0.4.1.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/deployment/org.keycloak.keycloak-quarkus-server-deployment- │  jar   │        0        │    -    │
+│ -26.8.2.jar                                                                      │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.apicatalog.titanium-json-ld-1.3.3.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.fasterxml.classmate-1.7.1.jar                      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.fasterxml.jackson.core.jackson-annotations-2.21.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.fasterxml.jackson.core.jackson-core-2.21.7.jar     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.fasterxml.jackson.core.jackson-databind-2.21.7.jar │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.fasterxml.jackson.dataformat.jackson-dataformat-c- │  jar   │        0        │    -    │
+│ bor-2.21.7.jar                                                                   │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.fasterxml.jackson.dataformat.jackson-dataformat-y- │  jar   │        0        │    -    │
+│ aml-2.21.7.jar                                                                   │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.fasterxml.jackson.datatype.jackson-datatype-jdk8-- │  jar   │        0        │    -    │
+│ 2.21.7.jar                                                                       │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.fasterxml.jackson.datatype.jackson-datatype-jsr31- │  jar   │        0        │    -    │
+│ 0-2.21.7.jar                                                                     │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.fasterxml.jackson.jakarta.rs.jackson-jakarta-rs-b- │  jar   │        0        │    -    │
+│ ase-2.21.7.jar                                                                   │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.fasterxml.jackson.jakarta.rs.jackson-jakarta-rs-y- │  jar   │        0        │    -    │
+│ aml-provider-2.21.7.jar                                                          │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.fasterxml.jackson.module.jackson-module-jakarta-x- │  jar   │        0        │    -    │
+│ mlbind-annotations-2.21.7.jar                                                    │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.fasterxml.jackson.module.jackson-module-parameter- │  jar   │        0        │    -    │
+│ -names-2.21.7.jar                                                                │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.github.ben-manes.caffeine.caffeine-3.2.4.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.github.ben-manes.caffeine.jcache-3.2.4.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.github.hypfvieh.dbus-java-core-5.2.0.jar           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.github.hypfvieh.dbus-java-transport-native-unixso- │  jar   │        0        │    -    │
+│ cket-5.2.0.jar                                                                   │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.github.ua-parser.uap-java-1.6.1.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.google.api.grpc.proto-google-common-protos-2.71.0- │  jar   │        0        │    -    │
+│ .jar                                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.google.code.gson.gson-2.14.0.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.google.errorprone.error_prone_annotations-2.49.0.- │  jar   │        0        │    -    │
+│ jar                                                                              │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.google.guava.guava-33.6.0-jre.jar                  │  jar   │        1        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.google.protobuf.protobuf-java-4.35.0.jar           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.google.zxing.core-3.4.0.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.google.zxing.javase-3.4.0.jar                      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.googlecode.owasp-java-html-sanitizer.java10-shim-- │  jar   │        0        │    -    │
+│ 20260101.1.jar                                                                   │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.googlecode.owasp-java-html-sanitizer.java8-shim-2- │  jar   │        0        │    -    │
+│ 0260101.1.jar                                                                    │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.googlecode.owasp-java-html-sanitizer.owasp-java-h- │  jar   │        0        │    -    │
+│ tml-sanitizer-20260101.1.jar                                                     │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.microsoft.sqlserver.mssql-jdbc-13.4.0.jre11.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.mysql.mysql-connector-j-9.7.0.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.opencsv.opencsv-5.11.2.jar                         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.sun.istack.istack-commons-runtime-3.0.10.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.sun.xml.messaging.saaj.saaj-impl-2.0.1.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.typesafe.config-1.4.7.jar                          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.webauthn4j.webauthn4j-core-0.30.3.RELEASE.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/com.webauthn4j.webauthn4j-util-0.30.3.RELEASE.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/commons-codec.commons-codec-1.22.1.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/commons-io.commons-io-2.22.0.jar                       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/info.picocli.picocli-4.7.7.jar                         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.agroal.agroal-api-3.2.1.jar                         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.agroal.agroal-narayana-3.2.1.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.agroal.agroal-pool-3.2.1.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.grpc.grpc-api-1.81.0.jar                            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.grpc.grpc-context-1.81.0.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.grpc.grpc-core-1.81.0.jar                           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.grpc.grpc-netty-1.81.0.jar                          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.grpc.grpc-protobuf-1.81.0.jar                       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.grpc.grpc-protobuf-lite-1.81.0.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.grpc.grpc-stub-1.81.0.jar                           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.grpc.grpc-util-1.81.0.jar                           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.micrometer.micrometer-commons-1.17.1.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.micrometer.micrometer-core-1.17.1.jar               │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.micrometer.micrometer-observation-1.17.1.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.micrometer.micrometer-registry-prometheus-simplecl- │  jar   │        0        │    -    │
+│ ient-1.17.1.jar                                                                  │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-buffer-4.1.139.Final.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-codec-4.1.139.Final.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-codec-dns-4.1.139.Final.jar             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-codec-haproxy-4.1.139.Final.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-codec-http-4.1.139.Final.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-codec-http2-4.1.139.Final.jar           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-codec-socks-4.1.139.Final.jar           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-common-4.1.139.Final.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-handler-4.1.139.Final.jar               │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-handler-proxy-4.1.139.Final.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-resolver-4.1.139.Final.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-resolver-dns-4.1.139.Final.jar          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-tcnative-classes-2.0.84.Final.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-transport-4.1.139.Final.jar             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-transport-classes-epoll-4.1.139.Final.- │  jar   │        0        │    -    │
+│ jar                                                                              │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-transport-native-epoll-4.1.139.Final-l- │  jar   │        0        │    -    │
+│ inux-aarch_64.jar                                                                │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-transport-native-epoll-4.1.139.Final-l- │  jar   │        0        │    -    │
+│ inux-x86_64.jar                                                                  │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.netty.netty-transport-native-unix-common-4.1.139.F- │  jar   │        0        │    -    │
+│ inal.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.instrumentation.opentelemetry-apache- │  jar   │        0        │    -    │
+│ -httpclient-4.3-2.28.1-alpha.jar                                                 │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.instrumentation.opentelemetry-instru- │  jar   │        0        │    -    │
+│ mentation-annotations-2.28.1.jar                                                 │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.instrumentation.opentelemetry-instru- │  jar   │        0        │    -    │
+│ mentation-annotations-support-2.28.1-alpha.jar                                   │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.instrumentation.opentelemetry-instru- │  jar   │        0        │    -    │
+│ mentation-api-2.28.1.jar                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.instrumentation.opentelemetry-instru- │  jar   │        0        │    -    │
+│ mentation-api-incubator-2.28.1-alpha.jar                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.instrumentation.opentelemetry-jdbc-2- │  jar   │        0        │    -    │
+│ .28.1-alpha.jar                                                                  │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.instrumentation.opentelemetry-microm- │  jar   │        0        │    -    │
+│ eter-1.5-2.28.1-alpha.jar                                                        │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.instrumentation.opentelemetry-runtim- │  jar   │        0        │    -    │
+│ e-telemetry-2.28.1-alpha.jar                                                     │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.opentelemetry-api-1.62.0.jar          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.opentelemetry-api-incubator-1.62.0-a- │  jar   │        0        │    -    │
+│ lpha.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.opentelemetry-common-1.62.0.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.opentelemetry-context-1.62.0.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.opentelemetry-exporter-common-1.62.0- │  jar   │        0        │    -    │
+│ .jar                                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.opentelemetry-exporter-otlp-1.62.0.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.opentelemetry-exporter-otlp-common-1- │  jar   │        0        │    -    │
+│ .62.0.jar                                                                        │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.opentelemetry-sdk-1.62.0.jar          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.opentelemetry-sdk-common-1.62.0.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.opentelemetry-sdk-extension-autoconf- │  jar   │        0        │    -    │
+│ igure-1.62.0.jar                                                                 │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.opentelemetry-sdk-extension-autoconf- │  jar   │        0        │    -    │
+│ igure-spi-1.62.0.jar                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.opentelemetry-sdk-logs-1.62.0.jar     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.opentelemetry-sdk-metrics-1.62.0.jar  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.opentelemetry-sdk-trace-1.62.0.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.semconv.opentelemetry-semconv-1.41.1- │  jar   │        0        │    -    │
+│ .jar                                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.opentelemetry.semconv.opentelemetry-semconv-incuba- │  jar   │        0        │    -    │
+│ ting-1.40.0-alpha.jar                                                            │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.perfmark.perfmark-api-0.27.0.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.prometheus.simpleclient-0.16.0.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.prometheus.simpleclient_common-0.16.0.jar           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.prometheus.simpleclient_tracer_common-0.16.0.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.prometheus.simpleclient_tracer_otel-0.16.0.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.prometheus.simpleclient_tracer_otel_agent-0.16.0.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.arc.arc-3.40.1.1.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-agroal-3.40.1.1.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-arc-3.40.1.1.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-caffeine-3.40.1.1.jar               │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-core-3.40.1.1.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-credentials-3.40.1.1.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-datasource-3.40.1.1.jar             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-datasource-common-3.40.1.1.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-devservices-3.40.1.1.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-fs-util-1.4.2.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-grpc-common-3.40.1.1.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-hibernate-orm-3.40.1.1.jar          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-hibernate-validator-3.40.1.1.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-jackson-3.40.1.1.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-jdbc-h2-3.40.1.1.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-jdbc-mariadb-3.40.1.1.jar           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-jdbc-mssql-3.40.1.1.jar             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-jdbc-mysql-3.40.1.1.jar             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-jdbc-oracle-3.40.1.1.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-jdbc-postgresql-3.40.1.1.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-jsonp-3.40.1.1.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-logging-json-3.40.1.1.jar           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-micrometer-3.40.1.1.jar             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-micrometer-opentelemetry-3.40.1.1.- │  jar   │        0        │    -    │
+│ jar                                                                              │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-micrometer-registry-prometheus-3.4- │  jar   │        0        │    -    │
+│ 0.1.1.jar                                                                        │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-mutiny-3.40.1.1.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-narayana-jta-3.40.1.1.jar           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-netty-3.40.1.1.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-opentelemetry-3.40.1.1.jar          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-rest-3.40.1.1.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-rest-common-3.40.1.1.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-rest-jackson-3.40.1.1.jar           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-rest-jackson-common-3.40.1.1.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-security-runtime-spi-3.40.1.1.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-smallrye-context-propagation-3.40.- │  jar   │        0        │    -    │
+│ 1.1.jar                                                                          │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-smallrye-health-3.40.1.1.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-smallrye-openapi-3.40.1.1.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-swagger-ui-3.40.1.1.jar             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-tls-registry-3.40.1.1.jar           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-tls-registry-spi-3.40.1.1.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-transaction-annotations-3.40.1.1.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-vertx-3.40.1.1.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-vertx-http-3.40.1.1.jar             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-virtual-threads-3.40.1.1.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.quarkus-websockets-next-spi-3.40.1.1.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.resteasy.reactive.resteasy-reactive-3.40.1- │  jar   │        0        │    -    │
+│ .1.jar                                                                           │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.resteasy.reactive.resteasy-reactive-common- │  jar   │        0        │    -    │
+│ -3.40.1.1.jar                                                                    │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.resteasy.reactive.resteasy-reactive-common- │  jar   │        0        │    -    │
+│ -types-3.40.1.1.jar                                                              │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.resteasy.reactive.resteasy-reactive-jackso- │  jar   │        0        │    -    │
+│ n-3.40.1.1.jar                                                                   │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.resteasy.reactive.resteasy-reactive-vertx-- │  jar   │        0        │    -    │
+│ 3.40.1.1.jar                                                                     │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.security.quarkus-security-2.3.2.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.quarkus.vertx.utils.quarkus-vertx-utils-3.40.1.1.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.reactivex.rxjava3.rxjava-3.1.12.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.setl.rdf-urdna-1.1.jar                              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.certs.smallrye-private-key-pem-parser-0.9- │  jar   │        0        │    -    │
+│ .4.jar                                                                           │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.common.smallrye-common-annotation-2.19.0.- │  jar   │        0        │    -    │
+│ jar                                                                              │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.common.smallrye-common-classloader-2.19.0- │  jar   │        0        │    -    │
+│ .jar                                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.common.smallrye-common-search-2.19.0.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.common.smallrye-common-vertx-context-2.19- │  jar   │        0        │    -    │
+│ .0.jar                                                                           │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.config.smallrye-config-3.17.2.jar          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.config.smallrye-config-common-3.17.2.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.config.smallrye-config-core-3.17.2.jar     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.config.smallrye-config-source-keystore-3.- │  jar   │        0        │    -    │
+│ 17.2.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.config.smallrye-config-validator-3.17.2.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.jandex-3.6.0.jar                           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.reactive.mutiny-3.3.0.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.reactive.mutiny-smallrye-context-propagat- │  jar   │        0        │    -    │
+│ ion-3.3.0.jar                                                                    │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.reactive.mutiny-zero-flow-adapters-1.2.1.- │  jar   │        0        │    -    │
+│ jar                                                                              │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.reactive.smallrye-mutiny-vertx-auth-commo- │  jar   │        0        │    -    │
+│ n-3.23.1.jar                                                                     │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.reactive.smallrye-mutiny-vertx-bridge-com- │  jar   │        0        │    -    │
+│ mon-3.23.1.jar                                                                   │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.reactive.smallrye-mutiny-vertx-core-3.23.- │  jar   │        0        │    -    │
+│ 1.jar                                                                            │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.reactive.smallrye-mutiny-vertx-runtime-3.- │  jar   │        0        │    -    │
+│ 23.1.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.reactive.smallrye-mutiny-vertx-uri-templa- │  jar   │        0        │    -    │
+│ te-3.23.1.jar                                                                    │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.reactive.smallrye-mutiny-vertx-web-3.23.1- │  jar   │        0        │    -    │
+│ .jar                                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.reactive.smallrye-mutiny-vertx-web-common- │  jar   │        0        │    -    │
+│ -3.23.1.jar                                                                      │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.reactive.smallrye-reactive-converter-api-- │  jar   │        0        │    -    │
+│ 3.0.3.jar                                                                        │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.reactive.smallrye-reactive-converter-muti- │  jar   │        0        │    -    │
+│ ny-3.0.3.jar                                                                     │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.smallrye-context-propagation-2.3.0.jar     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.smallrye-context-propagation-api-2.3.0.jar │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.smallrye-context-propagation-jta-2.3.0.jar │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.smallrye-context-propagation-storage-2.3.- │  jar   │        0        │    -    │
+│ 0.jar                                                                            │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.smallrye-fault-tolerance-vertx-6.11.4.jar  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.smallrye-health-4.3.0.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.smallrye-health-api-4.3.0.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.smallrye-health-provided-checks-4.3.0.jar  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.smallrye-open-api-core-4.3.5.jar           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.smallrye.smallrye-open-api-model-4.3.5.jar          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.vertx.vertx-auth-common-4.5.35.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.vertx.vertx-bridge-common-4.5.35.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.vertx.vertx-codegen-4.5.35.jar                      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.vertx.vertx-core-4.5.35.jar                         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.vertx.vertx-grpc-4.5.35.jar                         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.vertx.vertx-grpc-client-4.5.35.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.vertx.vertx-grpc-common-4.5.35.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.vertx.vertx-grpc-server-4.5.35.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.vertx.vertx-uri-template-4.5.35.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.vertx.vertx-web-4.5.35.jar                          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.vertx.vertx-web-client-4.5.35.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/io.vertx.vertx-web-common-4.5.35.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.activation.jakarta.activation-api-2.1.4.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.annotation.jakarta.annotation-api-3.0.0.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.el.jakarta.el-api-6.0.1.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.enterprise.jakarta.enterprise.cdi-api-4.1.0.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.enterprise.jakarta.enterprise.lang-model-4.1.- │  jar   │        0        │    -    │
+│ 0.jar                                                                            │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.inject.jakarta.inject-api-2.0.1.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.interceptor.jakarta.interceptor-api-2.2.0.jar  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.mail.jakarta.mail-api-2.1.1.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.persistence.jakarta.persistence-api-3.2.0.jar  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.resource.jakarta.resource-api-2.1.0.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.transaction.jakarta.transaction-api-2.0.1.jar  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.validation.jakarta.validation-api-3.1.1.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.ws.rs.jakarta.ws.rs-api-3.1.0.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.xml.bind.jakarta.xml.bind-api-4.0.5.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/jakarta.xml.soap.jakarta.xml.soap-api-3.0.0.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/javax.cache.cache-api-1.1.1.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/net.java.dev.jna.jna-5.8.0.jar                         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.antlr.antlr4-runtime-4.13.2.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.apache.commons.commons-collections4-4.5.0.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.apache.commons.commons-lang3-3.20.0.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.apache.httpcomponents.httpclient-4.5.14.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.apache.httpcomponents.httpcore-4.4.16.jar          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.apache.santuario.xmlsec-3.0.6.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.bouncycastle.bcpkix-jdk18on-1.86.jar               │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.bouncycastle.bcprov-jdk18on-1.86.jar               │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.bouncycastle.bcutil-jdk18on-1.86.jar               │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.eclipse.angus.angus-activation-2.0.3.jar           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.eclipse.angus.angus-mail-2.0.5.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.eclipse.microprofile.config.microprofile-config-a- │  jar   │        0        │    -    │
+│ pi-3.1.1.jar                                                                     │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.eclipse.microprofile.context-propagation.micropro- │  jar   │        0        │    -    │
+│ file-context-propagation-api-1.3.jar                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.eclipse.microprofile.health.microprofile-health-a- │  jar   │        0        │    -    │
+│ pi-4.0.1.jar                                                                     │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.eclipse.microprofile.openapi.microprofile-openapi- │  jar   │        0        │    -    │
+│ -api-4.1.1.jar                                                                   │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.freemarker.freemarker-2.3.35.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.glassfish.expressly.expressly-6.0.0.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.glassfish.jaxb.jaxb-core-4.0.9.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.glassfish.jaxb.jaxb-runtime-4.0.9.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.glassfish.jaxb.txw2-4.0.9.jar                      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.hdrhistogram.HdrHistogram-2.2.2.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.hibernate.models.hibernate-models-1.1.2.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.hibernate.orm.hibernate-community-dialects-7.4.9.- │  jar   │        0        │    -    │
+│ Final.jar                                                                        │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.hibernate.orm.hibernate-core-7.4.9.Final.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.hibernate.orm.hibernate-graalvm-7.4.9.Final.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.hibernate.orm.hibernate-jcache-7.4.9.Final.jar     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.hibernate.validator.hibernate-validator-9.1.5.Fin- │  jar   │        0        │    -    │
+│ al.jar                                                                           │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.infinispan.infinispan-api-16.0.15.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.infinispan.infinispan-cachestore-remote-16.0.15.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.infinispan.infinispan-client-hotrod-16.0.15.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.infinispan.infinispan-commons-16.0.15.jar          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.infinispan.infinispan-core-16.0.15.jar             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.infinispan.infinispan-counter-api-16.0.15.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.infinispan.infinispan-multimap-16.0.15.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.infinispan.protostream.protostream-6.0.7.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.infinispan.protostream.protostream-types-6.0.7.jar │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.jboss.jboss-transaction-spi-8.0.0.Final.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.jboss.logging.commons-logging-jboss-logging-2.0.0- │  jar   │        0        │    -    │
+│ .Final.jar                                                                       │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.jboss.narayana.jta.narayana-jta-7.3.4.Final.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.jboss.narayana.jts.narayana-jts-integration-7.3.4- │  jar   │        0        │    -    │
+│ .Final.jar                                                                       │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.jboss.slf4j.slf4j-jboss-logmanager-2.0.2.Final.jar │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.jboss.threads.jboss-threads-3.9.2.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.jctools.jctools-core-4.0.5.jar                     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.jgroups.jgroups-5.5.5.Final.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.jspecify.jspecify-1.0.0.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.jvnet.staxex.stax-ex-2.0.1.jar                     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-account-ui-26.8.2.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-admin-ui-26.8.2.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-admin-v2-api-26.8.2.jar          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-admin-v2-services-26.8.2.jar     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-authz-policy-common-26.8.2.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-authzen-services-26.8.2.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-common-26.8.2.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-config-api-26.8.2.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-core-26.8.2.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-crypto-default-26.8.2.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-crypto-fips1402-26.8.2.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-ipatuura-federation-26.8.2.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-kerberos-federation-26.8.2.jar   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-ldap-federation-26.8.2.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-model-infinispan-26.8.2.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-model-jpa-26.8.2.jar             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-model-storage-26.8.2.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-model-storage-private-26.8.2.jar │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-model-storage-services-26.8.2.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-quarkus-server-26.8.2.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-rest-admin-ui-ext-26.8.2.jar     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-saml-core-26.8.2.jar             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-saml-core-public-26.8.2.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-scim-core-26.8.2.jar             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-scim-model-26.8.2.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-scim-services-26.8.2.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-server-spi-26.8.2.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-server-spi-private-26.8.2.jar    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-services-26.8.2.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-ssf-core-26.8.2.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-ssf-services-26.8.2.jar          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-ssf-transmitter-26.8.2.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-sssd-federation-26.8.2.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-themes-26.8.2.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.keycloak.keycloak-themes-vendor-26.8.2.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.latencyutils.LatencyUtils-2.0.3.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.liquibase.liquibase-core-4.33.0.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.locationtech.jts.jts-core-1.19.0.jar               │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.mariadb.jdbc.mariadb-java-client-3.5.10.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.openjdk.nashorn.nashorn-core-15.4.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.osgi.org.osgi.namespace.extender-1.0.1.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.osgi.org.osgi.service.component.annotations-1.5.1- │  jar   │        0        │    -    │
+│ .jar                                                                             │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.osgi.org.osgi.util.function-1.0.0.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.osgi.org.osgi.util.promise-1.0.0.jar               │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.osgi.osgi.annotation-8.1.0.jar                     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.ow2.asm.asm-9.10.1.jar                             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.ow2.asm.asm-analysis-9.10.1.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.ow2.asm.asm-commons-9.10.1.jar                     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.ow2.asm.asm-tree-9.10.1.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.ow2.asm.asm-util-9.10.1.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.postgresql.postgresql-42.7.13.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.reactivestreams.reactive-streams-1.0.4.jar         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.slf4j.slf4j-api-2.0.18.jar                         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.snakeyaml.snakeyaml-engine-2.6.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.twitter4j.twitter4j-core-4.1.2.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.common.wildfly-common-1.5.4.Final-format-- │  jar   │        0        │    -    │
+│ 001.jar                                                                          │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-asn1-2.9.2.SP1.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-auth-2.9.2.SP1.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-auth-server-2.9.- │  jar   │        0        │    -    │
+│ 2.SP1.jar                                                                        │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-base-2.9.2.SP1.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-credential-2.9.2- │  jar   │        0        │    -    │
+│ .SP1.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-http-2.9.2.SP1.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-keystore-2.9.2.S- │  jar   │        0        │    -    │
+│ P1.jar                                                                           │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-mechanism-2.9.2.- │  jar   │        0        │    -    │
+│ SP1.jar                                                                          │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-mechanism-digest- │  jar   │        0        │    -    │
+│ -2.9.2.SP1.jar                                                                   │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-mechanism-gssapi- │  jar   │        0        │    -    │
+│ -2.9.2.SP1.jar                                                                   │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-mechanism-oauth2- │  jar   │        0        │    -    │
+│ -2.9.2.SP1.jar                                                                   │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-mechanism-scram-- │  jar   │        0        │    -    │
+│ 2.9.2.SP1.jar                                                                    │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-password-impl-2.- │  jar   │        0        │    -    │
+│ 9.2.SP1.jar                                                                      │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-permission-2.9.2- │  jar   │        0        │    -    │
+│ .SP1.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-provider-util-2.- │  jar   │        0        │    -    │
+│ 9.2.SP1.jar                                                                      │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-sasl-2.9.2.SP1.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-sasl-digest-2.9.- │  jar   │        0        │    -    │
+│ 2.SP1.jar                                                                        │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-sasl-external-2.- │  jar   │        0        │    -    │
+│ 9.2.SP1.jar                                                                      │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-sasl-gs2-2.9.2.S- │  jar   │        0        │    -    │
+│ P1.jar                                                                           │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-sasl-gssapi-2.9.- │  jar   │        0        │    -    │
+│ 2.SP1.jar                                                                        │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-sasl-oauth2-2.9.- │  jar   │        0        │    -    │
+│ 2.SP1.jar                                                                        │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-sasl-plain-2.9.2- │  jar   │        0        │    -    │
+│ .SP1.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-sasl-scram-2.9.2- │  jar   │        0        │    -    │
+│ .SP1.jar                                                                         │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-security-manager- │  jar   │        0        │    -    │
+│ -action-2.9.2.SP1.jar                                                            │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-ssl-2.9.2.SP1.jar │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-util-2.9.2.SP1.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-x500-2.9.2.SP1.j- │  jar   │        0        │    -    │
+│ ar                                                                               │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-x500-cert-2.9.2.- │  jar   │        0        │    -    │
+│ SP1.jar                                                                          │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.wildfly.security.wildfly-elytron-x500-cert-util-2- │  jar   │        0        │    -    │
+│ .9.2.SP1.jar                                                                     │        │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ opt/keycloak/lib/lib/main/org.yaml.snakeyaml-2.0.jar                             │  jar   │        0        │    -    │
+└──────────────────────────────────────────────────────────────────────────────────┴────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+gym-keycloak:26.0 (redhat 9.9)
+==============================
+Total: 1 (HIGH: 1, CRITICAL: 0)
+
+┌──────────────────────────┬────────────────┬──────────┬──────────────┬───────────────────────┬───────────────┬────────────────────────────────────────────────────────────┐
+│         Library          │ Vulnerability  │ Severity │    Status    │   Installed Version   │ Fixed Version │                           Title                            │
+├──────────────────────────┼────────────────┼──────────┼──────────────┼───────────────────────┼───────────────┼────────────────────────────────────────────────────────────┤
+│ java-21-openjdk-headless │ CVE-2026-91403 │ HIGH     │ will_not_fix │ 1:21.0.13.1.2-1.2.el9 │               │ OpenJDK: Distrust eMudhra intermediate CA certificates due │
+│                          │                │          │              │                       │               │ to security concerns                                       │
+│                          │                │          │              │                       │               │ https://avd.aquasec.com/nvd/cve-2026-91403                 │
+└──────────────────────────┴────────────────┴──────────┴──────────────┴───────────────────────┴───────────────┴────────────────────────────────────────────────────────────┘
+
+Java (jar)
+==========
+Total: 1 (HIGH: 1, CRITICAL: 0)
+
+┌─────────────────────────────────────────┬─────────────────┬──────────┬────────┬───────────────────┬────────────────┬─────────────────────────────────────────────────────────────┐
+│                 Library                 │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version  │                            Title                            │
+├─────────────────────────────────────────┼─────────────────┼──────────┼────────┼───────────────────┼────────────────┼─────────────────────────────────────────────────────────────┤
+│ com.google.guava:guava                  │ CVE-2026-102554 │ HIGH     │ fixed  │ 33.6.0-jre        │ 33.7.2-android │ com.google.guava/guava: Google Guava: Denial of Service via │
+│ (com.google.guava.guava-33.6.0-jre.jar) │                 │          │        │                   │                │ unthrottled memory allocation during deserialization...     │
+│                                         │                 │          │        │                   │                │ https://avd.aquasec.com/nvd/cve-2026-102554                 │
+└─────────────────────────────────────────┴─────────────────┴──────────┴────────┴───────────────────┴────────────────┴─────────────────────────────────────────────────────────────┘

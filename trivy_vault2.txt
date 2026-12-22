@@ -1,0 +1,35 @@
+2026-12-14T15:16:28Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-14T15:16:28Z	INFO	[secret] Secret scanning is enabled
+2026-12-14T15:16:28Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-14T15:16:28Z	INFO	[secret] Please see https://trivy.dev/docs/v0.77/guide/scanner/secret#recommendation for faster secret detection
+2026-12-14T15:16:45Z	INFO	Detected OS	family="alpine" version="3.24.4"
+2026-12-14T15:16:45Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=19
+2026-12-14T15:16:45Z	INFO	Number of language-specific files	num=1
+2026-12-14T15:16:45Z	INFO	[gobinary] Detecting vulnerabilities...
+2026-12-14T15:16:45Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+
+Report Summary
+
+┌─────────────────────────────────┬──────────┬─────────────────┬─────────┐
+│             Target              │   Type   │ Vulnerabilities │ Secrets │
+├─────────────────────────────────┼──────────┼─────────────────┼─────────┤
+│ gym-vault:2.2.2 (alpine 3.24.4) │  alpine  │        0        │    -    │
+├─────────────────────────────────┼──────────┼─────────────────┼─────────┤
+│ bin/vault                       │ gobinary │        1        │    -    │
+└─────────────────────────────────┴──────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+bin/vault (gobinary)
+====================
+Total: 1 (HIGH: 1, CRITICAL: 0)
+
+┌───────────────────────────────┬─────────────────┬──────────┬──────────┬───────────────────┬───────────────┬────────────────────────────────────────────────────────────┐
+│            Library            │  Vulnerability  │ Severity │  Status  │ Installed Version │ Fixed Version │                           Title                            │
+├───────────────────────────────┼─────────────────┼──────────┼──────────┼───────────────────┼───────────────┼────────────────────────────────────────────────────────────┤
+│ github.com/go-jose/go-jose/v3 │ CVE-2026-116587 │ HIGH     │ affected │ v3.0.5            │               │ github.com/go-jose/go-jose: go-jose: Denial of Service via │
+│                               │                 │          │          │                   │               │ crafted RSA parameters in JWKs                             │
+│                               │                 │          │          │                   │               │ https://avd.aquasec.com/nvd/cve-2026-116587                │
+└───────────────────────────────┴─────────────────┴──────────┴──────────┴───────────────────┴───────────────┴────────────────────────────────────────────────────────────┘

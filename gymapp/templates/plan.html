@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>La mia scheda</h1>
+{% if plan %}
+  <p class="muted">{{ plan.name }} · creata il {{ plan.created_at.strftime("%d/%m/%Y") }}</p>
+  <table>
+    <thead><tr><th>Giorno</th><th>Esercizio</th><th>Gruppo</th><th>Serie</th><th>Ripetizioni</th><th>Carico (kg)</th></tr></thead>
+    <tbody>
+    {% for i in plan.items %}
+      <tr><td>{{ i.day_label }}</td><td>{{ i.exercise.name }}</td><td>{{ i.exercise.muscle_group }}</td>
+          <td>{{ i.sets }}</td><td>{{ i.reps }}</td><td>{{ i.weight_kg or "-" }}</td></tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">La scheda non contiene ancora esercizi.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="muted">Il tuo trainer non ti ha ancora assegnato una scheda.</p>
+{% endif %}
+{% endblock %}

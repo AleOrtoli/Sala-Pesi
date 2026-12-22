@@ -1,0 +1,12 @@
+Flask>=3.0
+Flask-SQLAlchemy>=3.1
+Flask-WTF>=1.2
+Authlib>=1.3
+requests>=2.32
+hvac>=2.3
+Flask-Limiter>=3.5
+psycopg2-binary>=2.9
+# Windows non ha un database dei fusi orari di sistema: serve per zoneinfo("Europe/Rome")
+tzdata>=2024.1
+# gunicorn non funziona su Windows (serve solo nel deploy Linux/container)
+gunicorn>=22.0; sys_platform != "win32"

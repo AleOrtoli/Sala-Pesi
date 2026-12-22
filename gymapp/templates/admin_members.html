@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Gestione soci</h1>
+<p class="muted">Scadenza abbonamento (attributo usato dalla policy di prenotazione) e trainer assegnato.
+  Il personale (trainer, amministratori) non ha scadenza; i trainer non hanno un trainer assegnato.</p>
+<table>
+  <thead><tr><th>Utente</th><th>Scadenza</th><th>Trainer</th><th></th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>
+        <form id="f{{ u.id }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="user_id" value="{{ u.id }}">
+        </form>
+        {{ u.display_name }}<br><span class="muted">{{ u.username }}</span>
+      </td>
+      <td>
+        {% if u.membership_exempt %}
+          <span class="muted">Personale: nessuna scadenza</span>
+        {% else %}
+          <input form="f{{ u.id }}" type="date" name="membership_expiry" value="{{ u.membership_expiry.isoformat() if u.membership_expiry else '' }}">
+        {% endif %}
+      </td>
+      <td>
+        {% if u.can_train %}
+          <span class="muted">Trainer: nessun trainer da assegnare</span>
+        {% else %}
+          <select form="f{{ u.id }}" name="trainer_id">
+            <option value="">–</option>
+            {% for t in trainers if t.id != u.id %}
+              <option value="{{ t.id }}" {% if u.trainer_id == t.id %}selected{% endif %}>{{ t.username }}</option>
+            {% endfor %}
+            {% if u.trainer_id and not (trainers|selectattr('id', 'equalto', u.trainer_id)|list) %}
+              <option value="" disabled selected>(trainer non piu' valido)</option>
+            {% endif %}
+          </select>
+        {% endif %}
+      </td>
+      <td><button form="f{{ u.id }}" class="btn" type="submit">Salva</button></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

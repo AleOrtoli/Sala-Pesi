@@ -1,0 +1,6 @@
+# Gli script girano in Git Bash e dentro i container Linux: sempre fine riga LF
+*.sh   text eol=lf
+*.hcl  text eol=lf
+*.conf text eol=lf
+*.yml  text eol=lf
+*.json text eol=lf

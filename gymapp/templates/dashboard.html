@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Ciao, {{ s.user.display_name }}</h1>
+<p class="muted">Ruoli: {{ s.roles|join(", ") }}
+  {% if not s.membership_required %} · Personale: abbonamento non richiesto
+  {% elif s.user.membership_expiry %} · Abbonamento valido fino al {{ s.user.membership_expiry.strftime("%d/%m/%Y") }}{% endif %}</p>
+
+<div class="grid">
+  {% if s.can('booking:create') %}
+  <section class="card">
+    <h2>Prossime prenotazioni</h2>
+    {% for b in upcoming %}
+      <p>{{ b.slot.starts_at.strftime("%a %d/%m %H:%M") }} – {{ b.slot.ends_at.strftime("%H:%M") }}</p>
+    {% else %}
+      <p class="muted">Nessuna prenotazione.</p>
+    {% endfor %}
+    <a class="btn" href="{{ url_for('main.bookings') }}">Prenota</a>
+  </section>
+  {% endif %}
+
+  <section class="card">
+    <h2>Scheda attiva</h2>
+    {% if plan %}
+      <p><strong>{{ plan.name }}</strong> · {{ plan.items|length }} esercizi</p>
+      <a class="btn" href="{{ url_for('main.plan') }}">Apri scheda</a>
+    {% else %}
+      <p class="muted">Nessuna scheda assegnata.</p>
+    {% endif %}
+  </section>
+
+  {% if s.can('booking:create') %}
+  <section class="card">
+    <h2>Ultimi allenamenti</h2>
+    {% for l in logs %}
+      <p>{{ l.performed_at.strftime("%d/%m/%Y") }} · {{ l.items|length }} esercizi</p>
+    {% else %}
+      <p class="muted">Ancora nessun allenamento registrato.</p>
+    {% endfor %}
+    <a class="btn secondary" href="{{ url_for('main.history') }}">Storico</a>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

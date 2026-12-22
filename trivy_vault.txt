@@ -1,0 +1,71 @@
+2026-12-14T14:49:02Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-14T14:49:02Z	INFO	[secret] Secret scanning is enabled
+2026-12-14T14:49:02Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-14T14:49:02Z	INFO	[secret] Please see https://trivy.dev/docs/v0.77/guide/scanner/secret#recommendation for faster secret detection
+2026-12-14T14:49:34Z	INFO	Detected OS	family="alpine" version="3.24.4"
+2026-12-14T14:49:34Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=19
+2026-12-14T14:49:34Z	INFO	Number of language-specific files	num=1
+2026-12-14T14:49:34Z	INFO	[gobinary] Detecting vulnerabilities...
+2026-12-14T14:49:34Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+
+Report Summary
+
+┌───────────────────────────────────────┬──────────┬─────────────────┬─────────┐
+│                Target                 │   Type   │ Vulnerabilities │ Secrets │
+├───────────────────────────────────────┼──────────┼─────────────────┼─────────┤
+│ hashicorp/vault:2.2.2 (alpine 3.24.4) │  alpine  │        7        │    -    │
+├───────────────────────────────────────┼──────────┼─────────────────┼─────────┤
+│ bin/vault                             │ gobinary │        1        │    -    │
+└───────────────────────────────────────┴──────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+hashicorp/vault:2.2.2 (alpine 3.24.4)
+=====================================
+Total: 7 (HIGH: 7, CRITICAL: 0)
+
+┌───────────────┬─────────────────┬──────────┬────────┬───────────────────┬───────────────┬──────────────────────────────────────────────────────────────┐
+│    Library    │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                             │
+├───────────────┼─────────────────┼──────────┼────────┼───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ busybox       │ CVE-2026-140044 │ HIGH     │ fixed  │ 1.37.0-r31        │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured    │
+│               │                 │          │        │                   │               │ HTTP daemon document root                                    │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-140044                  │
+├───────────────┤                 │          │        │                   │               │                                                              │
+│ busybox-binsh │                 │          │        │                   │               │                                                              │
+│               │                 │          │        │                   │               │                                                              │
+│               │                 │          │        │                   │               │                                                              │
+├───────────────┼─────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libcrypto3    │ CVE-2026-107494 │          │        │ 3.5.9-r0          │ 3.5.10-r0     │ openssl: OpenSSL: Denial of Service via unbounded QUIC frame │
+│               │                 │          │        │                   │               │ queueing                                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107494                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-124709 │          │        │                   │ 3.5.9-r2      │ openssl: openssl: Denial of Service via memory leak in QUIC  │
+│               │                 │          │        │                   │               │ stream handling...                                           │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124709                  │
+├───────────────┼─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│ libssl3       │ CVE-2026-107494 │          │        │                   │ 3.5.10-r0     │ openssl: OpenSSL: Denial of Service via unbounded QUIC frame │
+│               │                 │          │        │                   │               │ queueing                                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107494                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-124709 │          │        │                   │ 3.5.9-r2      │ openssl: openssl: Denial of Service via memory leak in QUIC  │
+│               │                 │          │        │                   │               │ stream handling...                                           │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124709                  │
+├───────────────┼─────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ ssl_client    │ CVE-2026-140044 │          │        │ 1.37.0-r31        │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured    │
+│               │                 │          │        │                   │               │ HTTP daemon document root                                    │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-140044                  │
+└───────────────┴─────────────────┴──────────┴────────┴───────────────────┴───────────────┴──────────────────────────────────────────────────────────────┘
+
+bin/vault (gobinary)
+====================
+Total: 1 (HIGH: 1, CRITICAL: 0)
+
+┌───────────────────────────────┬─────────────────┬──────────┬──────────┬───────────────────┬───────────────┬────────────────────────────────────────────────────────────┐
+│            Library            │  Vulnerability  │ Severity │  Status  │ Installed Version │ Fixed Version │                           Title                            │
+├───────────────────────────────┼─────────────────┼──────────┼──────────┼───────────────────┼───────────────┼────────────────────────────────────────────────────────────┤
+│ github.com/go-jose/go-jose/v3 │ CVE-2026-116587 │ HIGH     │ affected │ v3.0.5            │               │ github.com/go-jose/go-jose: go-jose: Denial of Service via │
+│                               │                 │          │          │                   │               │ crafted RSA parameters in JWKs                             │
+│                               │                 │          │          │                   │               │ https://avd.aquasec.com/nvd/cve-2026-116587                │
+└───────────────────────────────┴─────────────────┴──────────┴──────────┴───────────────────┴───────────────┴────────────────────────────────────────────────────────────┘

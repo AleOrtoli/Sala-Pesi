@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Sala Pesi{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ url_for('main.index') }}">Sala Pesi</a>
+  {% if me %}
+  <nav>
+    <a href="{{ url_for('main.dashboard') }}">Home</a>
+    <a href="{{ url_for('main.plan') }}">Scheda</a>
+    <a href="{{ url_for('main.bookings') }}">Prenotazioni</a>
+    {% if me.can('booking:create') %}<a href="{{ url_for('main.history') }}">Storico</a>{% endif %}
+    {% if me.can('members:list') %}<a href="{{ url_for('trainer.members') }}">Soci</a>{% endif %}
+    {% if me.can('slots:manage') %}<a href="{{ url_for('admin.slots') }}">Fasce</a>{% endif %}
+    {% if me.can('members:manage') %}<a href="{{ url_for('admin.manage_members') }}">Gestione soci</a>{% endif %}
+  </nav>
+  <form method="post" action="{{ url_for('auth.logout') }}" class="logout">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <span class="who">{{ me.user.display_name }}</span>
+    <button type="submit" class="link">Esci</button>
+  </form>
+  {% endif %}
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

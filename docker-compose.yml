@@ -1,0 +1,195 @@
+name: gym
+
+x-hardening: &hardening
+  security_opt:
+    - no-new-privileges:true          # CIS Docker 5.26 (2.15)
+  cap_drop: [ALL]                     # 5.4
+  read_only: true                     # 5.13
+  restart: "on-failure:5"             # 5.15
+  ulimits:
+    nofile: {soft: 65536, hard: 65536}  # 5.19 (2.9)
+  # Non presenti di proposito: privileged (5.5), pid/ipc/uts/userns host (5.16, 5.17, 5.21, 5.31),
+  # network_mode host (5.10), devices (5.18), seccomp=unconfined (5.22), docker.sock (5.32),
+  # propagation shared (5.20), cgroup_parent (5.25), sshd (5.7)
+
+services:
+  postgres:
+    <<: *hardening
+    user: "999:999"
+    build: {context: ., dockerfile: deploy/Dockerfile.postgres, pull: true}   # 4.4, 4.6, 4.7
+    image: gym-postgres:16
+    mem_limit: 1g                     # 5.11
+    cpus: 1.0                         # 5.12
+    cpu_shares: 512                   # 5.12
+    pids_limit: 512                   # 5.29
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      GYM_APP_DB_PASSWORD: ${GYM_APP_DB_PASSWORD}
+      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+      PGBACKREST_REPO1_CIPHER_PASS: ${PGBACKREST_CIPHER_PASS:?imposta nel .env}
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - >
+        install -d -o postgres -g postgres -m 700 /var/log/postgres &&
+        install -o postgres -g postgres -m 600 /keys/postgres.key /run/tls/server.key &&
+        install -o postgres -g postgres -m 644 /certs/postgres-fullchain.crt /run/tls/server.crt &&
+        exec docker-entrypoint.sh postgres
+        -c config_file=/etc/postgresql/postgresql.conf
+        -c hba_file=/etc/postgresql/pg_hba.conf
+    tmpfs:                            # necessari con read_only
+      - /tmp
+      - /run/tls:uid=999,gid=999,mode=0700                     # chiave e cert TLS solo in RAM
+      - /run/postgresql:mode=1777
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - pglogs:/var/log/postgres                         # PG16 3.1.4, 8.1
+      - ./certs:/certs:ro
+      - ./keys/postgres.key:/keys/postgres.key:ro
+      - ./deploy/postgres-init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+      - ./deploy/postgres-cis.sh:/docker-entrypoint-initdb.d/20-cis.sh:ro
+      - ./deploy/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ./deploy/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - pgbackrest:/var/lib/pgbackrest
+      - ./deploy/pgbackrest.conf:/etc/pgbackrest/pgbackrest.conf:ro
+    healthcheck:                                          # 4.5, 5.27
+      test: ["CMD-SHELL", "pg_isready -U postgres"]       # via socket: listen_addresses non include 127.0.0.1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    ports:
+      - "127.0.0.1:5432:5432"                             # 5.9, 5.14
+    networks:
+      data:
+        ipv4_address: 172.28.10.10
+
+  keycloak:
+    <<: *hardening
+    build: {context: ., dockerfile: deploy/Dockerfile.keycloak, pull: true}
+    image: gym-keycloak:26.0
+    command: ["start", "--optimized", "--import-realm"]   # con read_only il build a runtime non è possibile
+    mem_limit: 1536m
+    cpus: 1.0
+    cpu_shares: 512
+    pids_limit: 1024                                      # i thread JVM contano come PID
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USER}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak?sslmode=verify-full&sslrootcert=/certs/ca-chain.crt
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+      KC_HOSTNAME: https://${GYM_HOST:-localhost}:8443
+      KC_HTTP_ENABLED: "false"
+      KC_HTTPS_PORT: "8443"
+      KC_HTTPS_CERTIFICATE_FILE: /certs/keycloak-fullchain.crt
+      KC_HTTPS_CERTIFICATE_KEY_FILE: /keys/keycloak.key
+      KC_HTTPS_PROTOCOLS: TLSv1.3,TLSv1.2
+    tmpfs:
+      - /tmp
+      - /opt/keycloak/data/transaction-logs
+      - /opt/keycloak/data/tmp
+    volumes:
+      - ./certs:/certs:ro
+      - ./keys/keycloak.key:/keys/keycloak.key:ro
+      - ./keycloak/gym-realm.json:/opt/keycloak/data/import/gym-realm.json:ro
+    healthcheck:                                          # 4.5, 5.27 (solo porta management aperta)
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000"]
+      interval: 15s
+      timeout: 3s
+      retries: 10
+      start_period: 60s
+    ports:
+      - "8443:8443"
+    networks:
+      data:
+        ipv4_address: 172.28.10.11
+
+  vault:
+    <<: *hardening
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.vault
+    image: gym-vault:2.2.2
+    pull_policy: always                                   # 5.28
+    user: vault                                           # 4.1: niente root, niente chown/su-exec nell'entrypoint
+    command: ["server"]
+    # cap_add IPC_LOCK rimosso: con no-new-privileges non arriva al processo vault (vedi nota)
+    mem_limit: 256m
+    cpus: 0.5
+    cpu_shares: 512
+    pids_limit: 256
+    environment:
+      SKIP_SETCAP: "true"                                 # l'entrypoint non può fare setcap con cap_drop e rootfs read-only
+      VAULT_ADDR: https://vault:8200
+      VAULT_CACERT: /certs/ca-chain.crt
+    tmpfs: [/tmp]
+    volumes:
+      - ./deploy/vault.hcl:/vault/config/vault.hcl:ro
+      - ./certs:/certs:ro
+      - ./keys/vault.key:/keys/vault.key:ro
+      - vaultdata:/vault/file
+      - vaultlogs:/vault/logs
+    healthcheck:                                          # sano anche se sealed (exit 2)
+      test: ["CMD-SHELL", "vault status >/dev/null 2>&1; [ $$? -ne 1 ]"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "127.0.0.1:8200:8200"
+    networks:
+      vault_net:
+        ipv4_address: 172.28.20.10
+
+  opa:
+    <<: *hardening
+    image: openpolicyagent/opa:1.23.2@sha256:f57f4160734681b7214bc24d9f39492de30aef329159fda6fed053b5b0ad8363
+    pull_policy: always                                   # 5.28
+    user: "1000:1000"
+    tmpfs: [/tmp]
+    mem_limit: 256m
+    cpus: 0.5
+    cpu_shares: 512
+    pids_limit: 100
+    command:
+      - "run"
+      - "--server"
+      - "--addr=0.0.0.0:8181"
+      - "--tls-ca-cert-file=/certs/ca-chain.crt"
+      - "--tls-cert-file=/certs/opa-fullchain.crt"
+      - "--tls-private-key-file=/keys/opa.key"
+      - "--authentication=tls"
+      - "--authorization=basic"
+      - "--log-level=info"
+      - "--set=decision_logs.console=true"
+      - "/policy"
+    volumes:
+      - ./policy:/policy:ro
+      - ./certs:/certs:ro
+      - ./keys/opa.key:/keys/opa.key:ro
+    ports:
+      - "127.0.0.1:8181:8181"
+    networks:
+      opa_net:
+
+volumes:
+  pgdata:
+  pglogs:
+  vaultdata:
+  vaultlogs:
+  pgbackrest:
+  
+networks:                                                 # 5.30: nessun container sul bridge di default
+  data:
+    driver: bridge
+    ipam: {config: [{subnet: 172.28.10.0/24, gateway: 172.28.10.1}]}
+  vault_net:
+    driver: bridge
+    ipam: {config: [{subnet: 172.28.20.0/24, gateway: 172.28.20.1}]}
+  opa_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.30.0/24

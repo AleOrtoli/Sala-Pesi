@@ -1,0 +1,519 @@
+{
+  "realm": "gym",
+  "enabled": true,
+  "displayName": "Sala Pesi",
+  "sslRequired": "all",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "maxFailureWaitSeconds": 900,
+  "passwordPolicy": "length(12) and notUsername and upperCase(1) and digits(1)",
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyDigits": 6,
+  "otpPolicyPeriod": 30,
+  "otpPolicyLookAheadWindow": 1,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "realm": [
+      {
+        "name": "member",
+        "description": "Socio della palestra"
+      },
+      {
+        "name": "trainer",
+        "description": "Istruttore"
+      },
+      {
+        "name": "admin",
+        "description": "Amministratore"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "gym-app",
+      "name": "Gym Flask App",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "__OIDC_CLIENT_SECRET__",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "redirectUris": [
+        "https://__GYM_HOST__/app/auth/callback"
+      ],
+      "webOrigins": [
+        "https://__GYM_HOST__"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "https://__GYM_HOST__/app/*",
+        "access.token.lifespan": "300"
+      },
+      "protocolMappers": [
+        {
+          "name": "realm-roles-claim",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "membership-expiry",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "membership_expiry",
+            "claim.name": "membership_expiry",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "false",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ],
+      "authorizationServicesEnabled": true,
+      "authorizationSettings": {
+        "allowRemoteResourceManagement": false,
+        "policyEnforcementMode": "ENFORCING",
+        "decisionStrategy": "UNANIMOUS",
+        "resources": [
+          {
+            "name": "booking",
+            "displayName": "Prenotazioni sala pesi",
+            "type": "urn:gym-app:resources:booking",
+            "ownerManagedAccess": false,
+            "attributes": {},
+            "scopes": [
+              {
+                "name": "create"
+              },
+              {
+                "name": "cancel"
+              },
+              {
+                "name": "cancel-any"
+              }
+            ]
+          },
+          {
+            "name": "plan",
+            "displayName": "Schede di allenamento",
+            "type": "urn:gym-app:resources:plan",
+            "ownerManagedAccess": false,
+            "attributes": {},
+            "scopes": [
+              {
+                "name": "read"
+              },
+              {
+                "name": "read-assigned"
+              },
+              {
+                "name": "read-any"
+              },
+              {
+                "name": "write-assigned"
+              },
+              {
+                "name": "write-any"
+              },
+              {
+                "name": "write-own"
+              }
+            ]
+          },
+          {
+            "name": "members",
+            "displayName": "Elenco e gestione soci",
+            "type": "urn:gym-app:resources:members",
+            "ownerManagedAccess": false,
+            "attributes": {},
+            "scopes": [
+              {
+                "name": "list"
+              },
+              {
+                "name": "manage"
+              }
+            ]
+          },
+          {
+            "name": "slots",
+            "displayName": "Fasce orarie",
+            "type": "urn:gym-app:resources:slots",
+            "ownerManagedAccess": false,
+            "attributes": {},
+            "scopes": [
+              {
+                "name": "manage"
+              }
+            ]
+          },
+          {
+            "name": "staff",
+            "displayName": "Attributi del personale (trainer, admin)",
+            "type": "urn:gym-app:resources:staff",
+            "ownerManagedAccess": false,
+            "attributes": {},
+            "scopes": [
+              {
+                "name": "assignable"
+              },
+              {
+                "name": "membership-exempt"
+              }
+            ]
+          }
+        ],
+        "policies": [
+          {
+            "name": "role-member",
+            "description": "Utente con ruolo socio",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "roles": "[{\"id\": \"member\", \"required\": false}]"
+            }
+          },
+          {
+            "name": "role-trainer",
+            "description": "Utente con ruolo trainer",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "roles": "[{\"id\": \"trainer\", \"required\": false}]"
+            }
+          },
+          {
+            "name": "role-admin",
+            "description": "Utente con ruolo amministratore",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "roles": "[{\"id\": \"admin\", \"required\": false}]"
+            }
+          },
+          {
+            "name": "perm-booking-create",
+            "description": "Chi puo' eseguire 'create' su 'booking'",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"booking\"]",
+              "scopes": "[\"create\"]",
+              "applyPolicies": "[\"role-member\", \"role-trainer\", \"role-admin\"]"
+            }
+          },
+          {
+            "name": "perm-booking-cancel",
+            "description": "Chi puo' eseguire 'cancel' su 'booking'",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"booking\"]",
+              "scopes": "[\"cancel\"]",
+              "applyPolicies": "[\"role-member\", \"role-trainer\", \"role-admin\"]"
+            }
+          },
+          {
+            "name": "perm-booking-cancel-any",
+            "description": "Chi puo' eseguire 'cancel-any' su 'booking'",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"booking\"]",
+              "scopes": "[\"cancel-any\"]",
+              "applyPolicies": "[\"role-admin\"]"
+            }
+          },
+          {
+            "name": "perm-plan-read",
+            "description": "Chi puo' eseguire 'read' su 'plan'",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"plan\"]",
+              "scopes": "[\"read\"]",
+              "applyPolicies": "[\"role-member\", \"role-trainer\", \"role-admin\"]"
+            }
+          },
+          {
+            "name": "perm-plan-read-assigned",
+            "description": "Chi puo' eseguire 'read-assigned' su 'plan'",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"plan\"]",
+              "scopes": "[\"read-assigned\"]",
+              "applyPolicies": "[\"role-trainer\"]"
+            }
+          },
+          {
+            "name": "perm-plan-read-any",
+            "description": "Chi puo' eseguire 'read-any' su 'plan'",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"plan\"]",
+              "scopes": "[\"read-any\"]",
+              "applyPolicies": "[\"role-admin\"]"
+            }
+          },
+          {
+            "name": "perm-plan-write-assigned",
+            "description": "Chi puo' eseguire 'write-assigned' su 'plan'",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"plan\"]",
+              "scopes": "[\"write-assigned\"]",
+              "applyPolicies": "[\"role-trainer\"]"
+            }
+          },
+          {
+            "name": "perm-plan-write-any",
+            "description": "Chi puo' eseguire 'write-any' su 'plan'",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"plan\"]",
+              "scopes": "[\"write-any\"]",
+              "applyPolicies": "[\"role-admin\"]"
+            }
+          },
+          {
+            "name": "perm-members-list",
+            "description": "Chi puo' eseguire 'list' su 'members'",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"members\"]",
+              "scopes": "[\"list\"]",
+              "applyPolicies": "[\"role-trainer\", \"role-admin\"]"
+            }
+          },
+          {
+            "name": "perm-members-manage",
+            "description": "Chi puo' eseguire 'manage' su 'members'",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"members\"]",
+              "scopes": "[\"manage\"]",
+              "applyPolicies": "[\"role-admin\"]"
+            }
+          },
+          {
+            "name": "perm-slots-manage",
+            "description": "Chi puo' eseguire 'manage' su 'slots'",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"slots\"]",
+              "scopes": "[\"manage\"]",
+              "applyPolicies": "[\"role-admin\"]"
+            }
+          },
+          {
+            "name": "perm-staff-assignable",
+            "description": "Chi puo' eseguire 'assignable' su 'staff'",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"staff\"]",
+              "scopes": "[\"assignable\"]",
+              "applyPolicies": "[\"role-trainer\"]"
+            }
+          },
+          {
+            "name": "perm-staff-membership-exempt",
+            "description": "Chi puo' eseguire 'membership-exempt' su 'staff'",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"staff\"]",
+              "scopes": "[\"membership-exempt\"]",
+              "applyPolicies": "[\"role-trainer\", \"role-admin\"]"
+            }
+          },
+          {
+            "name": "plan-write-own",
+            "description": "Chi puo' eseguire 'write-own' su 'plan'",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "resources": "[\"plan\"]",
+              "scopes": "[\"write-own\"]",
+              "applyPolicies": "[\"role-trainer\"]"
+            }
+          }
+        ],
+        "scopes": [
+          {
+            "name": "create"
+          },
+          {
+            "name": "cancel"
+          },
+          {
+            "name": "cancel-any"
+          },
+          {
+            "name": "read"
+          },
+          {
+            "name": "read-assigned"
+          },
+          {
+            "name": "read-any"
+          },
+          {
+            "name": "write-assigned"
+          },
+          {
+            "name": "write-any"
+          },
+          {
+            "name": "list"
+          },
+          {
+            "name": "manage"
+          },
+          {
+            "name": "assignable"
+          },
+          {
+            "name": "membership-exempt"
+          },
+          {
+            "name": "write-own"
+          }
+        ]
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "Federica",
+      "enabled": true,
+      "email": "federica@raiti.it",
+      "emailVerified": true,
+      "firstName": "Federica",
+      "lastName": "Raiti",
+      "realmRoles": [
+        "member"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "__DEMO_PASSWORD_MEMBER__",
+          "temporary": true
+        }
+      ],
+      "requiredActions": [
+        "CONFIGURE_TOTP"
+      ]
+    },
+    {
+      "username": "Gennaro",
+      "enabled": true,
+      "email": "genny@gmail.com",
+      "emailVerified": true,
+      "firstName": "Gennaro",
+      "lastName": "Parisi",
+      "realmRoles": [
+        "trainer"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "__DEMO_PASSWORD_TRAINER__",
+          "temporary": true
+        }
+      ],
+      "requiredActions": [
+        "CONFIGURE_TOTP"
+      ]
+    },
+    {
+      "username": "AleAdmin",
+      "enabled": true,
+      "email": "alessandroortoli@gmail.com",
+      "emailVerified": true,
+      "firstName": "Alessandro",
+      "lastName": "Ortoli",
+      "realmRoles": [
+        "admin"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "__DEMO_PASSWORD_ADMIN__",
+          "temporary": true
+        }
+      ],
+      "requiredActions": [
+        "CONFIGURE_TOTP"
+      ]
+    }
+  ],
+  "identityProviders": [
+    {
+      "alias": "google",
+      "displayName": "",
+      "providerId": "google",
+      "enabled": true,
+      "trustEmail": false,
+      "storeToken": false,
+      "linkOnly": false,
+      "hideOnLogin": false,
+      "config": {
+        "clientId": "__GOOGLE_CLIENT_ID__",
+        "clientSecret": "__GOOGLE_CLIENT_SECRET__",
+        "issuer": "https://accounts.google.com",
+        "syncMode": "IMPORT",
+        "prompt": "login",
+        "disableUserInfo": "false",
+        "filteredByClaim": "false",
+        "allowAdminRoleMapping": "false",
+        "acceptsPromptNoneForwardFromClient": "false",
+        "showInAccountConsole": "ALWAYS",
+        "caseSensitiveOriginalUsername": "false",
+        "jwtAuthorizationGrantMaxAllowedAssertionExpiration": "3600"
+      }
+    }
+  ]
+}

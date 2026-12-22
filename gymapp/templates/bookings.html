@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Prenotazioni</h1>
+<p class="muted">Fasce dei prossimi 7 giorni.</p>
+<table>
+  <thead><tr><th>Quando</th><th>Posti</th><th></th></tr></thead>
+  <tbody>
+  {% for slot in slots %}
+    {% set n = taken.get(slot.id, 0) %}
+    <tr>
+      <td>{{ slot.starts_at.strftime("%a %d/%m %H:%M") }} – {{ slot.ends_at.strftime("%H:%M") }}</td>
+      <td>{{ n }} / {{ slot.capacity }}</td>
+      <td>
+        {% if slot.id in mine %}
+          <form method="post" action="{{ url_for('main.cancel', booking_id=mine[slot.id].id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn secondary" type="submit">Annulla</button>
+          </form>
+        {% elif n >= slot.capacity %}
+          <span class="muted">Completa</span>
+        {% else %}
+          <form method="post" action="{{ url_for('main.book') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="slot_id" value="{{ slot.id }}">
+            <button class="btn" type="submit">Prenota</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="3" class="muted">Nessuna fascia disponibile.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

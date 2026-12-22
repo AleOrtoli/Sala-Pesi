@@ -1,0 +1,7 @@
+{
+  "gym_config": {
+    "max_bookings_per_day": 2,
+    "cancel_min_hours": 2,
+    "staff_min_free_seats": 7
+  }
+}

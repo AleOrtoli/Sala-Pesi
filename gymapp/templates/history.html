@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Storico allenamenti</h1>
+
+{% if plan %}
+<form method="post" action="{{ url_for('main.log_workout') }}" class="card inline">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Note <input type="text" name="notes" maxlength="500" placeholder="Come e' andata?"></label>
+  <button class="btn" type="submit">Registra allenamento di oggi ({{ plan.name }})</button>
+</form>
+{% endif %}
+
+{% for l in logs %}
+<section class="card">
+  <h2>{{ l.performed_at.strftime("%d/%m/%Y %H:%M") }}{% if l.plan %} · {{ l.plan.name }}{% endif %}</h2>
+  {% if l.notes %}<p class="muted">{{ l.notes }}</p>{% endif %}
+  <ul>
+    {% for i in l.items %}
+      <li>{{ i.exercise.name }}: {{ i.sets }}×{{ i.reps }}{% if i.weight_kg %} @ {{ i.weight_kg }} kg{% endif %}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+  <p class="muted">Nessun allenamento registrato.</p>
+{% endfor %}
+{% endblock %}
